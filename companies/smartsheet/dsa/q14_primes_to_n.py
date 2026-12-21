@@ -3,7 +3,8 @@ Q14. Prime to N  —  Mathematics  (Sieve of Eratosthenes; LeetCode 204 counts t
 Reported: Smartsheet interview-question collections.
 
 Question
-    Return all prime numbers <= n.   n=20 -> [2,3,5,7,11,13,17,19]
+    Return all prime numbers <= n.
+    n=20 -> [2,3,5,7,11,13,17,19]
 
 Approach
     Sieve: assume all numbers >= 2 are prime; for every p with p*p <= n that is still

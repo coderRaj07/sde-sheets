@@ -3,10 +3,9 @@
 Company-wise software-engineering interview sheets: the questions candidates actually reported,
 with worked solutions you can read, run and practise.
 
-**Open the site:** pick a company, browse its questions by round, reveal solutions, and solve in
-the browser — Python runs in [Pyodide](https://pyodide.org) and SQL runs against real PostgreSQL
-in [PGlite](https://pglite.dev), both checked against the reference tests/results. Progress, notes
-and your code are saved in your browser.
+**Site:** https://coderraj07.github.io/sde-sheets/ — the home page lists companies; each company has one page
+(`companies/<company>/index.html`) with chapters for DSA, SQL, system design, LLD, CS fundamentals, behavioural
+and AI. Every question shows the problem, the approach and the full solution inline.
 
 | Company | Role | DSA | SQL | HLD | LLD | CS | Behavioural + AI |
 |---|---|---|---|---|---|---|---|
@@ -27,8 +26,11 @@ companies/<company>/
   lld/lNN_<slug>.py     design notes (docstring) + Python classes + tests
   cs/cs.md              one "## C<n>." section per fundamentals question
   behavioural/behavioural.md   "## B<n>." behavioural and "## A<n>." AI questions
-tools/build.py          builds index.html from companies/*
-tools/template.html     the page
+  index.html            the company page (generated)
+assets/style.css        shared look (same design as System Design Notes)
+assets/site.js          theme toggle, contents highlight, copy buttons, checklist
+tools/parse.py          reads the company files
+tools/build.py          writes index.html and companies/*/index.html (standard library only)
 ```
 
 ### File conventions
@@ -47,4 +49,4 @@ tools/template.html     the page
 1. Copy `companies/smartsheet/` to `companies/<new>/`, edit `company.json`, replace the files.
 2. Check solutions: `for f in companies/<new>/{dsa,sql,lld}/*.py; do python3 "$f"; done`
    and run the SQL files against `schema.sql` in Postgres.
-3. Rebuild the page: `python3 tools/build.py` and commit `index.html`.
+3. Rebuild the pages: `python3 tools/build.py` and commit the generated `index.html` files.
