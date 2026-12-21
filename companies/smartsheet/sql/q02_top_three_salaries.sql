@@ -1,13 +1,14 @@
 -- # Q2. Find the top three salaries in each department
 -- topic: SQL · window functions, ranking
--- source: Smartsheet Software Engineer question collection (Interview Query)
+-- source: Interview Query question bank (listed in the Smartsheet question collection)
 -- check: ordered
 -- ref: Window functions | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-%F0%9D%97%AA%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B1%F0%9D%97%BC%F0%9D%98%84-%F0%9D%97%99%F0%9D%98%82%F0%9D%97%BB%F0%9D%97%B0%F0%9D%98%81%F0%9D%97%B6%F0%9D%97%BC%F0%9D%97%BB%F0%9D%98%80
 -- ref: Top 3 orders per customer (window function) | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-13-top-3-orders-per-customer-by-value-using-window-function
 -- ref: Nth highest salary | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_2.html#15-how-do-you-find-the-nth-highest-salary-from-the-employee-table
 --
 -- ## Question
--- Tables `employees` and `departments(id, name)`.
+-- "Given the employees and departments tables, get the top 3 highest employee salaries by
+-- department." Tables `employees` and `departments(id, name)`.
 -- For every department, return the employees with the top three salaries:
 -- `employee_name` (first + last name), `department_name`, `salary`.
 -- If a department has fewer than three employees, return all of them.

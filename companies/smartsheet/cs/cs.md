@@ -247,3 +247,68 @@ fallback, for a cool-down period) → **HALF-OPEN** (allow a few trial calls) �
 they succeed, OPEN again if not. Protects your threads/connections and gives the dependency
 time to recover. Libraries: resilience4j, Polly, pybreaker, opossum (Node), Envoy outlier
 detection. Combine with timeouts, retries with budget and bulkheads.
+
+## C25. Time complexity of hash table and binary tree operations
+topic: Data structures · reported
+source: Smartsheet Software Engineer technical screen (Glassdoor, seen via search snippets): "problem-solving questions with arrays (no coding required, just explanation)" and "time complexity of hash table and binary tree operations".
+| Operation | Hash table (average) | Hash table (worst) | Balanced BST (AVL, red-black) | Unbalanced BST (worst) | Binary heap |
+|---|---|---|---|---|---|
+| Search | O(1) | O(n) | O(log n) | O(n) | O(n) |
+| Insert | O(1) amortised | O(n) | O(log n) | O(n) | O(log n) |
+| Delete | O(1) | O(n) | O(log n) | O(n) | O(log n) (top) |
+| Min / max | O(n) | O(n) | O(log n) | O(n) | O(1) (one of them) |
+| Ordered iteration / range query | not supported (O(n log n) to sort) | — | O(n) / O(log n + k) | O(n) | — |
+Say the why, not just the table:
+* **Hash table worst case** is O(n) when many keys land in one bucket (bad hash, adversarial keys). Resizing (doubling) costs O(n) but happens rarely, so inserts are O(1) **amortised**. Java 8+ turns long buckets into trees (O(log n) worst case); Python uses open addressing.
+* **BST** is O(height): log n only if balanced. Inserting sorted keys into a plain BST makes a linked list (O(n)). Self-balancing trees rotate to keep the height O(log n).
+* **Tree traversals** (in-order, BFS, DFS) visit every node: O(n) time; space O(h) for recursion (DFS) or O(width) for BFS.
+* **Choose:** hash table for exact lookups; balanced tree when you need order — sorted iteration, range queries, floor/ceiling (Java TreeMap, C++ map, Python sortedcontainers, database B-tree indexes).
+
+## C26. Where can you monitor metrics?
+topic: Observability · reported
+source: Smartsheet Senior Software Engineer, Edinburgh (Glassdoor, seen via search snippets): "Where can you monitor metrics?"
+Answer by layer, then name the tools you have used:
+* **Infrastructure:** CPU, memory, disk, network per host/container — node exporter + **Prometheus**, CloudWatch (AWS), Azure Monitor, Google Cloud Monitoring; Kubernetes via kube-state-metrics / metrics-server.
+* **Application (RED/USE):** request rate, errors, duration per endpoint; queue depth; worker throughput — Prometheus client libraries or **OpenTelemetry** metrics, StatsD.
+* **Dashboards and alerts:** **Grafana** on Prometheus; Datadog, New Relic, Dynatrace as SaaS; alert rules → Alertmanager → PagerDuty/Opsgenie/Slack.
+* **Logs and traces** complete the picture: logs in ELK/OpenSearch or Loki; traces in Jaeger/Tempo/Datadog APM, linked by trace id.
+* **Databases and managed services:** RDS Performance Insights, pg_stat_statements, Redis INFO, Kafka consumer lag.
+* **Business metrics:** sign-ups, sheets created, automation runs — product analytics or the warehouse.
+* **Workflow engines:** Temporal exposes SDK and server metrics to Prometheus and has its own Web UI for workflow state.
+Close with SLOs: pick a few user-facing metrics (availability, p99 latency) with targets, and alert on error-budget burn rather than on every CPU spike.
+
+## C27. How are LEAD() and LAG() similar, and how are they different?
+topic: SQL · window functions (DataLemur practice set)
+source: DataLemur "Smartsheet SQL interview questions" — company-themed practice, not a candidate report
+Both are window functions that read a value from another row of the same window without a self-join: `LAG(col, n, default)` looks **n rows back**, `LEAD(col, n, default)` looks **n rows ahead**, in the order given by `OVER (PARTITION BY … ORDER BY …)`. Missing rows give NULL (or the default). Uses: change since the previous day (`value - LAG(value)`), time to next event, detecting gaps and streaks, building bigrams (SQL Q16).
+```sql
+SELECT user_id, created_at,
+       LAG(created_at)  OVER (PARTITION BY user_id ORDER BY created_at) AS prev_visit,
+       LEAD(created_at) OVER (PARTITION BY user_id ORDER BY created_at) AS next_visit
+FROM events;
+```
+* Reference: [Window functions](https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-%F0%9D%97%AA%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B1%F0%9D%97%BC%F0%9D%98%84-%F0%9D%97%99%F0%9D%98%82%F0%9D%97%BB%F0%9D%97%B0%F0%9D%98%81%F0%9D%97%B6%F0%9D%97%BC%F0%9D%97%BB%F0%9D%98%80)
+
+## C28. What is the difference between a LEFT JOIN and a RIGHT JOIN?
+topic: SQL · joins (DataLemur practice set)
+source: DataLemur "Smartsheet SQL interview questions" — company-themed practice, not a candidate report
+* **LEFT JOIN** keeps every row of the left table and fills the right side with NULL where nothing matches.
+* **RIGHT JOIN** keeps every row of the right table instead. `A RIGHT JOIN B` = `B LEFT JOIN A` (column order aside), so most teams only write LEFT JOINs.
+* **INNER JOIN** keeps only matches; **FULL OUTER** keeps both sides.
+* Traps: a filter on the right table in **WHERE** turns a LEFT JOIN into an INNER JOIN — put it in the ON clause (SQL Q11); duplicate keys multiply rows (SQL Q14); `NOT IN` with NULLs returns nothing (SQL Q13).
+* Reference: [INNER vs LEFT vs RIGHT JOIN](https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_2.html#1-what-is-the-difference-between-inner-join-left-join-and-right-join)
+
+## C29. What do stored procedures do, and when would you use one?
+topic: SQL · stored procedures (DataLemur practice set)
+source: DataLemur "Smartsheet SQL interview questions" — company-themed practice, not a candidate report
+A stored procedure (or function, in Postgres) is named SQL/procedural code saved in the database and run with `CALL proc(...)` or `SELECT fn(...)`. It takes parameters, can run several statements, use variables and control flow (PL/pgSQL), and — for procedures — control transactions.
+* **Use when:** logic must run next to the data (bulk updates without round trips), the same calculation is shared by many apps or reports, you need to enforce rules every client must follow, or for maintenance jobs.
+* **Avoid when:** it's business logic that changes often — it's harder to version, test, review and deploy than application code, and it ties you to one database.
+* Postgres: `CREATE FUNCTION` returns values (usable in SELECT); `CREATE PROCEDURE` (v11+) can COMMIT inside.
+```sql
+CREATE FUNCTION conversion_rate(from_d date, to_d date) RETURNS numeric AS $$
+  SELECT COUNT(*) FILTER (WHERE event = 'conversion')::numeric
+       / NULLIF(COUNT(*) FILTER (WHERE event = 'impression'), 0)
+  FROM ad_events WHERE event_date BETWEEN from_d AND to_d;
+$$ LANGUAGE sql STABLE;
+```

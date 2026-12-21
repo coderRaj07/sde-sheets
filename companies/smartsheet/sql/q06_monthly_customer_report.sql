@@ -1,6 +1,6 @@
 -- # Q6. Monthly customer report
 -- topic: SQL · aggregation, date functions
--- source: Smartsheet Software Engineer question collection (Interview Query)
+-- source: Interview Query question bank (listed in the Smartsheet question collection)
 -- check: ordered
 -- ref: Aggregate functions | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-aggregate-functions
 -- ref: Pivot monthly sales data | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-15-pivot-monthly-sales-data
@@ -10,7 +10,8 @@
 -- ## Question
 -- Tables `users`, `transactions(id, user_id, product_id, quantity, created_at)`,
 -- `products(id, name, price)`.
--- For each month of 2020 that has orders, return `month` (1–12),
+-- "Report the number of users, number of transactions placed and total order amount per month
+-- in the year 2020." For each month of 2020 that has orders, return `month` (1–12),
 -- `num_customers` (distinct buyers), `num_orders` and `order_amount`
 -- (sum of quantity × price), ordered by month.
 --

@@ -1,7 +1,8 @@
 """
 Q9. Swap two variables in a dictionary without declaring another variable
     —  HashMap, Python
-Reported: Smartsheet interview-question collections.
+Reported: Smartsheet Software Engineer guide on Interview Query (interviewquery.com/interview-guides/smartsheet-software-engineer): "Swap the values of a and b in the dictionary without declaring any other
+variable."
 
 Question
     d = {"a": 1, "b": 2}. Swap the values of keys "a" and "b" without a temp variable.

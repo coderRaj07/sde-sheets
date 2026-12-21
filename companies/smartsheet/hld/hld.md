@@ -1,6 +1,6 @@
 ## H1. Design a real-time chat application for users watching a live event
 topic: WebSockets, ordering, fan-out, message history
-source: Smartsheet Senior Software Engineer, February 2026 (LeetCode Discuss)
+source: Smartsheet Senior Software Engineer, February 2026, system design round 1 (LeetCode Discuss post 7550997): "a chat application for users watching a live event" — real-time messages, ordering, scalability, many concurrent users, "How to fetch old message", high-level architecture and data flow.
 
 ### Follow-ups asked
 1. How do you support real-time messages?
@@ -77,7 +77,7 @@ sampling (scales) vs full delivery (accurate); Cassandra (write scale) vs Postgr
 
 ## H2. Design a Playo-like sports booking application
 topic: Availability search, bookings, modifications, conflicts, admin
-source: Smartsheet Senior Software Engineer, February 2026 (LeetCode Discuss)
+source: Smartsheet Senior Software Engineer, February 2026, system design round 2 (LeetCode Discuss post 7550997): "design an application similar to Playo" — users view free playgrounds, make and modify bookings, an admin revises bookings and manages data; entities, APIs, "Handling conflicts in bookings (most imp)", scalability.
 
 ### Follow-ups asked
 1. Users can find available playgrounds.
@@ -159,7 +159,7 @@ cancels/moves affected bookings and notifies users.
 
 ## H3. Design an outage detector like the AWS outage-monitoring system
 topic: Monitoring, event processing, alerting
-source: Smartsheet interview reports (2025–2026)
+source: Smartsheet Senior Software Engineer, Bangalore, November 2025 (LeetCode Discuss post 7326284): "Design a outage detector like the one happened at AWS". The candidate said there were lots of follow-ups and a couple of deep dives.
 
 ### Requirements
 * Functional: probe many services/regions (synthetic checks) and ingest their metrics and
@@ -210,7 +210,7 @@ status page must be static/CDN-cached.
 
 ## H4. Design a scheduler for millions of jobs that call AWS, Azure and GCP APIs
 topic: Scheduling, retries, rate limits, credentials, data lakes
-source: Smartsheet Senior Software Engineer, Bangalore, June 2025 (LeetCode Discuss)
+source: Smartsheet Senior Software Engineer, Bangalore, June 2025, 70-minute HLD round (LeetCode Discuss post 6968675)
 
 ### The question
 A system stores millions of scheduled jobs in a database. Each job calls cloud-provider
@@ -297,7 +297,7 @@ signals for schedule changes) replaces the dispatcher + retry bookkeeping.
 
 ## H5. Design a multi-user spreadsheet application
 topic: Concurrent edits, consistency, collaboration (Smartsheet's own product)
-source: Smartsheet interview reports — expect this one; it is the company's core product
+source: Smartsheet virtual onsite, design round (LeetCode Discuss post 634272, May 2020): "develop some online system where multiple user can edit excel document". It is Smartsheet's core product, so expect it.
 
 ### Requirements
 * Functional: grid of rows/columns, cell values and formulas, many users editing one sheet
@@ -401,7 +401,7 @@ source: Smartsheet Senior Software Engineer, Glassdoor, November 2026
 
 ## H7. Design a sports venue booking application
 topic: Slot availability, concurrent reservations, admin operations
-source: Smartsheet interview reports (variant of H2)
+source: UIRound's summary of Smartsheet loops lists "a sports-venue booking app" — the same Playo question as H2 (LeetCode Discuss post 7550997)
 
 This is the venue-owner view of H2. Reuse H2's entities, APIs and the conflict answer, and
 add these points the variant focuses on:
@@ -442,7 +442,7 @@ add these points the variant focuses on:
 
 ## H8. Design a system that detects and handles failures in external REST APIs
 topic: Timeouts, retries, circuit breakers, observability
-source: Smartsheet interview reports (also the core of H4's follow-ups)
+source: preparation topic — the follow-ups of H4 (HTTP error handling, a REST API that is temporarily down, rate limits) asked as a design of its own
 
 ### Requirements
 Your service depends on third-party REST APIs (payments, cloud providers, email). Detect
@@ -485,3 +485,97 @@ tell the right people.
 * System Design Notes — [Design an API gateway](https://coderraj07.github.io/system-design-notes/core/api-gateway.html) ·
   [Design a distributed rate limiter](https://coderraj07.github.io/system-design-notes/core/rate-limiter.html) ·
   [Building blocks 1: traffic and caching](https://coderraj07.github.io/system-design-notes/foundations/blocks-traffic.html)
+
+
+## H9. Design a system that will build word clouds
+topic: Text processing pipeline, batch + incremental aggregation, top-K, caching
+source: Smartsheet Senior Software Engineer, system design round (Glassdoor, seen via search snippets): "Design a system that will build word clouds." The same loop's coding question was "return all words that occur in every book in the library" (DSA Q17); one summary says the word cloud was over a library of books, filterable by attributes such as year or author.
+
+### Clarify first
+* Input: a library of books (millions), each with metadata (author, year, genre, language).
+* Output: the top N words (e.g. 100) with weights for any filter — whole library, one author,
+  a year range, one book — rendered as a cloud (size ∝ frequency).
+* Stop words removed, words normalised (case, stemming optional), per language.
+* Read-heavy: many cloud requests; books are added occasionally. Freshness: minutes is fine.
+
+### Estimates (assumptions)
+1 M books × 100 K words = 10¹¹ word occurrences; ~1 M distinct words after normalisation.
+Per-book top words are small (keep the top 1,000 per book: 1 M × 1 K = 10⁹ rows — too many to
+merge per request for "whole library", so pre-aggregate by common filters).
+
+### API
+* `GET /wordclouds?author=&year_from=&year_to=&genre=&book_id=&limit=100` → `[{word, weight}]`
+* `POST /books` (upload text + metadata) → `202 Accepted`, processed async.
+
+### Design
+1. **Ingest:** book text to object storage; a queue message per new book.
+2. **Tokenise workers:** stream the book, normalise, drop stop words, count words →
+   `book_word_counts(book_id, word, count)` (columnar store / Parquet), keeping the full counts
+   or the top K per book.
+3. **Aggregation:** precompute counts for the dimensions people filter by:
+   `author_word_counts`, `year_word_counts`, `genre_word_counts`, and the whole library.
+   Incremental: a new book adds its counts to each aggregate (a commutative merge — just sums).
+4. **Serving:** for a filter that matches a precomputed aggregate, read its top N (kept sorted
+   or with a heap). For arbitrary combinations (author + year range) query an OLAP store
+   (ClickHouse / Druid / BigQuery) with `SUM(count) GROUP BY word ORDER BY 2 DESC LIMIT 100`.
+5. **Cache:** cloud results in Redis keyed by the normalised filter, invalidated when a book in
+   that slice is added. Rendering (layout of words) happens in the client.
+
+### Deep dives
+* **Top-K merge correctness:** merging per-book top-K lists is approximate (a word can be #1,001
+  in every book but top overall). Keep full counts in the OLAP store, or use a Count-Min Sketch +
+  heap for approximate streaming top-K and say so.
+* **Scale of the batch:** map-reduce (Spark): map → (word, 1) per occurrence, combine per book,
+  reduce by (dimension, word). Re-run nightly for full rebuilds, incremental for new books.
+* **Hot filters:** precompute the top 100 for popular authors/years.
+* **Multi-language:** tokenizer and stop-word list per language; CJK needs segmentation.
+
+### What to watch / read
+* Hello Interview — [Top-K / ad click aggregator breakdown](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator) · [video search: top k](https://www.youtube.com/@hello_interview/search?query=top%20k)
+* ShowOffer — [search: top k](https://www.youtube.com/@ShowOffer/search?query=top%20k)
+* System Design Notes — [Design ad-click aggregation and top-K](https://coderraj07.github.io/system-design-notes/platform/ad-click-aggregation.html) · [Design search autocomplete](https://coderraj07.github.io/system-design-notes/search/search-autocomplete.html)
+
+## H10. Design a system to support 1-player and 2-player solitaire
+topic: API design, game state machine, real-time turns, concurrency
+source: Smartsheet Senior Software Engineer, "System design (API design round)" (Glassdoor India, seen via search snippets): "Design a system to support 1-player and 2-player solitaire." A 2021 LeetCode Discuss thread also mentions a separate "Api design interview" round at Smartsheet.
+
+### Clarify first
+* Which solitaire? Klondike for 1 player; 2-player = each player has their own tableau but
+  shares the foundations (Double/"Russian Bank" style), or a race where both play the same deal.
+* Features: new game (random or seeded deal), move a card, draw from stock, undo, hint,
+  save/resume, scoring, timer; 2-player: matchmaking or invite, turns or simultaneous play.
+
+### Domain model
+`Card(suit, rank, face_up)`, `Pile(type: stock|waste|tableau|foundation, cards)`,
+`Game(id, mode: single|duo, seed, state, version, players, status, created_at)`,
+`Move(game_id, seq, player_id, from_pile, to_pile, count, created_at)`.
+Store the seed + the move log: replaying them rebuilds any state, gives undo and replays for
+free, and makes cheating easy to detect (the server validates every move).
+
+### API (the focus of the round)
+* `POST /games` `{mode, seed?}` → `{game_id, state, version}`
+* `GET /games/{id}` → full state (each player sees only what they may see)
+* `POST /games/{id}/moves` `{from, to, count, expected_version}` + `Idempotency-Key` →
+  `200 {state, version}` or `409` (stale version) / `422` (illegal move, with reason)
+* `POST /games/{id}/draw`, `POST /games/{id}/undo`, `GET /games/{id}/hint`
+* 2-player: `POST /games/{id}/join`, a WebSocket `wss://…/games/{id}` that pushes
+  `{type:"move", seq, player, from, to}` and `{type:"turn", player}`.
+Server-authoritative: the client proposes, the server validates against the rules engine.
+
+### Concurrency
+* Optimistic concurrency: `expected_version` on every move; the server applies a move only if the
+  version matches, then increments it. A stale client gets 409 and re-fetches.
+* 2-player shared foundations: two players may race to put a card on the same foundation — the
+  per-game version (or a per-game lock / single-threaded game actor) serialises moves; the loser
+  gets "illegal now".
+* Turn-based mode: the server rejects moves from the player whose turn it isn't.
+
+### Scale and storage
+Games are independent → shard by game_id; active games in memory/Redis (state is a few KB),
+move log appended to a DB for history and replay; leaderboard with a Redis sorted set;
+disconnected players resume from `GET /games/{id}`; abandoned games time out.
+
+### What to watch / read
+* Hello Interview — [video search: online game](https://www.youtube.com/@hello_interview/search?query=game) · [video search: API design](https://www.youtube.com/@hello_interview/search?query=api%20design)
+* ShowOffer — [search: game design](https://www.youtube.com/@ShowOffer/search?query=game) · [search: API design](https://www.youtube.com/@ShowOffer/search?query=api%20design)
+* System Design Notes — [Design a real-time leaderboard](https://coderraj07.github.io/system-design-notes/social/leaderboard.html) · [Design a chat system](https://coderraj07.github.io/system-design-notes/social/chat-system.html) (WebSocket push) · [How to approach a design question](https://coderraj07.github.io/system-design-notes/foundations/how-to-approach.html)

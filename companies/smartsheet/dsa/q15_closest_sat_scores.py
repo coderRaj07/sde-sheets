@@ -1,6 +1,8 @@
 """
 Q15. Closest SAT Scores  —  Sorting, Arrays (also asked in SQL)
-Reported: Smartsheet interview-question collection (Interview Query).
+Reported: Smartsheet Software Engineer guide on Interview Query (interviewquery.com/interview-guides/smartsheet-software-engineer): "Given a table of students and their SAT test scores, write a query to return
+the two students with the closest test scores with the score difference." Output columns:
+one_student, other_student, score_diff. It is a SQL question; the Python version is a bonus.
 
 Question
     Given students and their SAT scores, find the two students whose scores are

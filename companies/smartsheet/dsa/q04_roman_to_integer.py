@@ -1,6 +1,7 @@
 """
 Q4. Roman to Integer  —  String, Mapping  (LeetCode 13)
-Reported: Smartsheet coding screen (2daysbeforeinterview).
+Reported: Smartsheet Senior Software Engineer, Bangalore, November 2025, coding round
+(LeetCode Discuss post 7326284): "Roman to Integer problem". No follow-ups were described.
 
 Question
     Convert a Roman numeral (I=1, V=5, X=10, L=50, C=100, D=500, M=1000) to an int.

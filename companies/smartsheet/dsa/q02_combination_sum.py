@@ -1,6 +1,9 @@
 """
 Q2. Combination Sum — unlimited reuse  —  Backtracking  (LeetCode 39)
-Reported: Smartsheet coding screens (LeetCode Discuss, 2daysbeforeinterview).
+Reported: Smartsheet Senior Software Engineer, February 2026, DSA round (LeetCode Discuss post
+7550997): "Given a set of numbers and a target value, return all possible ways to construct a set
+whose sum equals the target. The same number can be used multiple times." The round focused on the
+approach, edge cases, and time and space complexity.
 
 Question
     Given DISTINCT positive integers `candidates` and a `target`, return all unique

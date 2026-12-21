@@ -1,6 +1,7 @@
 """
 Q8. Return the digits of an integer as an array of characters  —  Number manipulation
-Reported: Smartsheet interview-question collections.
+Reported: listed in the original Smartsheet question compilation. No candidate report or question-bank
+page for it could be found in December 2026, so treat it as unverified.
 
 Question
     Given an integer n, return its digits as a list of single-character strings.

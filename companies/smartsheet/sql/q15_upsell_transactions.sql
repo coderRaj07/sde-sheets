@@ -1,6 +1,6 @@
 -- # Q15. Find upsell transactions
 -- topic: SQL · analytics, first event per user
--- source: Smartsheet Software Engineer question collection (Interview Query)
+-- source: Interview Query question bank (listed in the Smartsheet question collection)
 -- check: unordered
 -- ref: First order per customer (handle ties) | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-8-first-order-per-customer-handle-ties
 -- ref: Ordered in consecutive months but not the third | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-18-users-who-ordered-in-two-consecutive-months-but-not-the-third
@@ -10,7 +10,9 @@
 -- Table `transactions(id, user_id, product_id, quantity, created_at)`.
 -- An upsell is a purchase made on a **later day** than the user's first purchase
 -- day; extra purchases on the first day do not count.
--- Return `num_of_upsold_users`: how many users made at least one upsell purchase.
+-- "Count the number of customers that were upsold" — bought more products after their first
+-- purchase, where purchases on the same day as the first don't count.
+-- Return `num_of_upsold_users`.
 --
 -- ## Approach
 -- Find each user's first purchase **date** (`MIN(created_at::date)` or

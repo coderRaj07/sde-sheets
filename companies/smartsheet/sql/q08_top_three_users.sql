@@ -1,31 +1,28 @@
--- # Q8. Find the top three users
--- topic: SQL · ranking, ties
--- source: Smartsheet Software Engineer question collection (Interview Query)
+-- # Q8. Top 3 users by downloads each day
+-- topic: SQL · RANK window function, per-day ranking
+-- source: Interview Query question bank (listed in the Smartsheet question collection) ("Top 3 Users")
 -- check: ordered
--- ref: Top N customers by purchase amount | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-4-find-top-n-customers-by-purchase-amount-remove-duplicates
 -- ref: Window functions | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-%F0%9D%97%AA%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B1%F0%9D%97%BC%F0%9D%98%84-%F0%9D%97%99%F0%9D%98%82%F0%9D%97%BB%F0%9D%97%B0%F0%9D%98%81%F0%9D%97%B6%F0%9D%97%BC%F0%9D%97%BB%F0%9D%98%80
--- ref: Common table expressions | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-%F0%9D%97%96%F0%9D%97%BC%F0%9D%97%BA%F0%9D%97%BA%F0%9D%97%BC%F0%9D%97%BB-%F0%9D%97%A7%F0%9D%97%AE%F0%9D%97%AF%F0%9D%97%B9%F0%9D%97%B2-%F0%9D%97%98%F0%9D%98%85%F0%9D%97%BD%F0%9D%97%BF%F0%9D%97%B2%F0%9D%98%80%F0%9D%98%80%F0%9D%97%B6%F0%9D%97%BC%F0%9D%97%BB%F0%9D%98%80-%F0%9D%97%96%F0%9D%97%A7%F0%9D%97%98
+-- ref: Top 3 orders per customer (window function) | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-13-top-3-orders-per-customer-by-value-using-window-function
+-- ref: Top N customers by purchase amount | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-4-find-top-n-customers-by-purchase-amount-remove-duplicates
 --
 -- ## Question
--- The exact wording was not published. Standard form: using `users`,
--- `transactions` and `products`, return the top three users by total spend in
--- 2020 (`name`, `total_spend`, `rnk`). Users that tie share a rank and all of
--- them are returned. Order by rank, then name.
+-- A file-hosting company records daily downloads per user in
+-- `download_facts(user_id, date, downloads)`. Using the `RANK` window function, show the top three
+-- users by downloads **each day**. Return `date`, `user_id`, `downloads`, `daily_rank`, ordered by
+-- date and then by daily_rank (ties by user_id).
 --
 -- ## Approach
--- Aggregate spend per user in a CTE, then `DENSE_RANK() OVER (ORDER BY total DESC)`
--- and keep rank ≤ 3. Explain why `ORDER BY ... LIMIT 3` is wrong when the 3rd and
--- 4th users tie. Expected: Faiz 300 (1), Bela 205 (2), Amit 150 (3).
+-- `RANK() OVER (PARTITION BY date ORDER BY downloads DESC)` restarts the ranking every day; keep
+-- rank ≤ 3 in an outer query (window functions can't go in WHERE). Say what RANK does with ties:
+-- users 2 and 3 both have 30 downloads on 2020-08-24, so both are rank 1 and the next is rank 3.
+-- DENSE_RANK would give 1, 1, 2 and could return more than three rows; ROW_NUMBER exactly three.
 -- @solution
-WITH spend AS (
-  SELECT u.id, u.name, SUM(t.quantity * p.price) AS total_spend
-  FROM users u
-  JOIN transactions t ON t.user_id = u.id
-  JOIN products p ON p.id = t.product_id
-  WHERE t.created_at >= '2020-01-01' AND t.created_at < '2021-01-01'
-  GROUP BY u.id, u.name
-)
-SELECT name, total_spend, rnk
-FROM (SELECT *, DENSE_RANK() OVER (ORDER BY total_spend DESC) AS rnk FROM spend) r
-WHERE rnk <= 3
-ORDER BY rnk, name;
+SELECT date, user_id, downloads, daily_rank
+FROM (
+  SELECT date, user_id, downloads,
+         RANK() OVER (PARTITION BY date ORDER BY downloads DESC) AS daily_rank
+  FROM download_facts
+) ranked
+WHERE daily_rank <= 3
+ORDER BY date, daily_rank, user_id;

@@ -1,6 +1,9 @@
 """
 Q1. Group Anagrams  —  HashMap, Strings  (LeetCode 49)
-Reported: Smartsheet Bangalore senior-engineer coding round (LeetCode Discuss).
+Reported: Smartsheet Senior Software Engineer, Bangalore, June 2025, 60-minute coding round
+(LeetCode Discuss post 6968675). The interviewers asked the candidate to use an LLM-based tool to
+get a solution, then write all the test cases (happy and unhappy paths), fold them into the AI's
+solution, and explain the time and space complexity of each step.
 
 Question
     Given an array of strings, group the words that are anagrams of each other.
@@ -13,6 +16,9 @@ Approach
       * 26-letter count tuple as key   -> O(n * k)   (better for long words)
 
 Complexity: O(n * k) time, O(n * k) space (n words, k = max word length).
+Test cases to list (the round asked for these): empty list, one word, empty string "",
+duplicates ("eat","eat"), words of different lengths, no anagrams at all, all anagrams,
+upper/lower case ("Eat" vs "tea" — ask), non-letters / Unicode (the 26-count key breaks).
 Follow-ups interviewers ask: Unicode input (use Counter / frozenset of items),
 streaming input (keep the dict, emit groups at the end), very large input
 (map-reduce: map word -> (key, word), reduce by key).

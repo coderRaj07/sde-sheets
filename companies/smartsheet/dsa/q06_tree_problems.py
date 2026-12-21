@@ -1,7 +1,13 @@
 """
-Q6. Tree-based problem from the coding assessment  —  Trees, DFS/BFS
-Reported: Smartsheet online assessment. The exact problem was not disclosed, so
-this file covers the tree problems that most often appear in that slot:
+Q6. Tree problems  —  Trees, DFS/BFS
+Reported: tree questions are mentioned but no exact problem has been published anywhere public.
+What candidates did report (searched LeetCode Discuss, Glassdoor, UIRound, AmbitionBox, Blind):
+  * Senior Software Engineer, India (Glassdoor): rounds covered "Trees, Db design and HLD".
+  * Software Engineer technical screen (Glassdoor): "time complexity of hash table and binary tree
+    operations" (answered in CS fundamentals C25).
+  * Smartsheet's most frequent tree problem on LeetCode's company tags (InterviewSolver):
+    LeetCode 199 Binary Tree Right Side View (6e below). This is a tag, not a candidate report.
+So this file covers 199 plus the tree problems that most often fill that slot:
 
   6a. Level-order traversal (BFS)                 LeetCode 102
   6b. Maximum depth (DFS)                          LeetCode 104

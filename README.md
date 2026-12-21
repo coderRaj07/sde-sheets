@@ -9,7 +9,7 @@ and AI. Every question shows the problem, the approach and the full solution inl
 
 | Company | Role | DSA | SQL | HLD | LLD | CS | Behavioural + AI |
 |---|---|---|---|---|---|---|---|
-| [Smartsheet](companies/smartsheet/) | SDE / SDE-2 / Senior | 15 | 16 | 8 | 5 | 24 | 22 |
+| [Smartsheet](companies/smartsheet/) | SDE / SDE-2 / Senior | 23 | 22 | 10 | 7 | 29 | 26 |
 
 ## Layout
 

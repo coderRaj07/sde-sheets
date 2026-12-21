@@ -10,7 +10,8 @@ Use **present → past → future** in ~90 seconds:
 Avoid reciting the resume line by line; end on a hook they will ask about.
 
 ## B2. Explain your current project and architecture
-topic: Behavioural · project deep dive (reported: "detailed discussion about past and recent projects")
+topic: Behavioural · project deep dive
+source: every reported loop opens with it — HR screen "current project, tech stack, how they handle scale and high-traffic scenarios" (LeetCode Discuss 7550997, Feb 2026); hiring manager "work experience in detail" (6968675, June 2025)
 Draw it. Structure: **what it does for users → components → data flow → your part → scale
 numbers → one hard problem → what you'd change.**
 Example skeleton for a workflow/ingestion platform: scheduler triggers Temporal workflows →
@@ -21,7 +22,8 @@ Expect follow-ups: why Temporal vs a cron + queue, how you handle provider failu
 deploy (Kubernetes/Helm), how you'd scale 10×.
 
 ## B3. What is the most challenging technical problem you have solved?
-topic: Behavioural · reported ("challenging project solved in the previous company")
+topic: Behavioural · reported
+source: Smartsheet hiring manager round, Senior SWE Bangalore, June 2025 (LeetCode Discuss 6968675): "challenging project"; Feb 2026 (7550997): "technical challenges and learnings"
 STAR, with most time on **Action** and a measurable **Result**:
 * **Situation/Task:** one paragraph — what broke or what was hard, why it mattered (users,
   revenue, SLA).
@@ -57,14 +59,16 @@ realistic load, watched for regressions. Typical fixes: indexes/query rewrite, b
 caching, connection pooling, concurrency limits, moving work async, removing N+1 calls.
 
 ## B7. How do you handle disagreements with team members?
-topic: Behavioural · conflict resolution (reported)
+topic: Behavioural · reported
+source: Glassdoor (question page "1. How do you resolve conflicts"); hiring manager round, Feb 2026 (LeetCode Discuss 7550997): "resolving conflicts within a team"
 Example in STAR: understand their reasoning first (ask, restate it), move the debate to
 **data and criteria** (latency, cost, risk, time), propose a small experiment or prototype,
 agree on a decision owner/deadline, then **disagree and commit** and support the outcome.
 Close with the relationship outcome, not just the technical one.
 
 ## B8. Tell me about a difficult technical decision you made
-topic: Behavioural · decision-making (reported)
+topic: Behavioural · reported
+source: hiring manager round, Feb 2026 (LeetCode Discuss 7550997): "decision-making in difficult situations"
 Show the options (at least two real ones), the criteria, the data you gathered, the trade-off
 you accepted, how you de-risked it (flag, phased rollout, reversible design) and how it turned
 out — including what you'd do differently. Examples: build vs buy a provider, Temporal vs
@@ -85,20 +89,23 @@ B moves to Monday"); timebox; protect production incidents first; keep a visible
 Give a real example with the outcome.
 
 ## B11. How do you mentor or help other developers?
-topic: Behavioural · leadership (reported: "leadership and management experience")
+topic: Behavioural · reported
+source: hiring manager round, Senior SWE Bangalore, June 2025 (LeetCode Discuss 6968675): "lead and management skills … situational questions for a lead role"; Director round, Nov 2025 (7326284): "Lots of scenario and leadership based questions"
 Concrete practices: pairing on the first tickets, design reviews where you ask questions
 instead of dictating, writing runbooks/docs (e.g. local e2e runbooks, ingestion docs),
 thorough but kind code reviews, giving people ownership of a component, sharing incident
 learnings. Include one person's growth as the result.
 
 ## B12. Tell me about a failure and what you learned
-topic: Behavioural · reported ("technical challenges and key learnings")
+topic: Behavioural
+source: preparation question (Glassdoor reports "Tell me about a mistake you made" — see B18)
 Own a real mistake (shipped a bug, missed an estimate, an assumption that wasn't measured).
 Spend 20 % on the failure and 80 % on the response and the lasting change (tests, alerting,
 "label measured vs assumed numbers", review checklist). Don't pick a fake failure.
 
 ## B13. Why do you want to join Smartsheet?
-topic: Behavioural · motivation
+topic: Behavioural · reported
+source: Glassdoor Smartsheet reviews (Edinburgh and others): "Why do you want to work at Smartsheet?"
 Connect **their product** to **your experience**: Smartsheet is a collaborative work-
 management platform — sheets, automations (workflows), integrations, real-time multi-user
 editing and enterprise scale. Your background in workflow orchestration (Temporal),
@@ -121,14 +128,16 @@ replacing polling with event-driven triggers, capacity headroom on a saturated n
 rotation and least-privilege IAM, more end-to-end tests. Say how you'd measure success.
 
 ## B16. Leadership, situational and culture-fit questions (as reported)
-topic: Behavioural · reported (Glassdoor: leadership, situational, conflict, culture fit)
+topic: Behavioural · reported
+source: Glassdoor and LeetCode Discuss reports: leadership, situational and culture-fit questions; a 2020 onsite also had a "product management" round (LeetCode Discuss 634272)
 Prepare one short STAR story each for: leading without authority, a deadline you could not
 meet, receiving hard feedback, helping a struggling teammate, pushing back on scope, a
 customer-impacting decision, learning a new technology fast. Reuse stories across questions
 but change the emphasis.
 
 ## A1. How do you use AI in your day-to-day work?
-topic: AI · reported (Glassdoor, November 2026)
+topic: AI · reported
+source: Glassdoor Smartsheet Software Engineer review, November 2026. Related: the June 2025 coding round asked the candidate to solve Group Anagrams with an LLM tool and then add all test cases (LeetCode Discuss 6968675)
 Be specific and show judgement: coding assistant (Claude Code / Copilot) for scaffolding,
 refactors, tests and reading unfamiliar code; LLMs for debugging hypotheses, log/trace
 summarisation, SQL drafting, writing docs/runbooks and PR descriptions; LLMs **inside the
@@ -172,3 +181,23 @@ code that "works" only on the happy path, numbers that aren't labelled measured 
 estimated, answers that change when you rephrase. Techniques: ask for sources and check
 them, reproduce claims yourself, cross-check with a second method, test edge cases, and
 ask the model to argue against its own answer.
+
+## B17. Tell me your technical weaknesses
+topic: Behavioural · reported
+source: Glassdoor Smartsheet interview reviews (seen via search snippets): "tell me your technical weaknesses."
+Pick a real, non-fatal gap, show what you are doing about it, and show evidence of progress. Good shapes: "Front-end depth — I'm backend-heavy; I've been building small React tools and pairing with our front-end engineers." "Formal distributed-systems theory — I learned it on the job, so I'm reading DDIA and writing notes." Avoid fake weaknesses ("I work too hard") and anything core to the role.
+
+## B18. Tell me about a mistake you made
+topic: Behavioural · reported
+source: Glassdoor Smartsheet Software Engineer intern review (seen via search snippets): "Tell me about a mistake you made."
+STAR with ownership: what you did, its impact (users, time, data), how you noticed, how you fixed it, and what you changed so it can't happen again (a test, an alert, a review checklist, a runbook). Keep blame out of it. A deploy or config change that broke something you then rolled back and hardened is a strong, honest example.
+
+## B19. How do you handle constructive criticism?
+topic: Behavioural · reported
+source: Glassdoor Smartsheet interview reviews (seen via search snippets): how you handle constructive criticism.
+Show a loop: listen without defending, ask for a concrete example, agree on what "better" looks like, act on it, and follow up. Give one real example — review feedback on your design or code that you applied — and what changed in how you work.
+
+## B20. Why are you interested in computer science?
+topic: Behavioural · reported (intern / early career)
+source: Glassdoor Smartsheet intern review, Edinburgh (seen via search snippets): interest in computer science.
+Tell a short, specific origin story (the first thing you built, a problem you automated), then connect it to what you enjoy now (building systems people rely on) and to Smartsheet's product (collaboration and workflow automation at scale). Keep it to about a minute.

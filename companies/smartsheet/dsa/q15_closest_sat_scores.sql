@@ -1,6 +1,6 @@
 -- # Q15. Closest SAT Scores (SQL version)
 -- topic: SQL · self join, tie-breaking
--- source: Smartsheet interview-question collection (Interview Query)
+-- source: Smartsheet Software Engineer guide on Interview Query (the original is a SQL question)
 -- check: ordered
 -- ref: Joins (inner, outer, cross, self) | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-%F0%9D%97%9D%F0%9D%97%BC%F0%9D%97%B6%F0%9D%97%BB%F0%9D%98%80-%F0%9D%97%9C%F0%9D%97%BB%F0%9D%97%BB%F0%9D%97%B2%F0%9D%97%BF-%F0%9D%97%A2%F0%9D%98%82%F0%9D%98%81%F0%9D%97%B2%F0%9D%97%BF-%F0%9D%97%96%F0%9D%97%BF%F0%9D%97%BC%F0%9D%98%80%F0%9D%98%80-%F0%9D%97%A6%F0%9D%97%B2%F0%9D%97%B9%F0%9D%97%B3
 -- ref: Self join: employees earning more than managers (LeetCode 181) | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_3.html#-2-employees-earning--managers-httpsinkdindkqcfmzy

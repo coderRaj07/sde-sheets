@@ -1,12 +1,14 @@
 -- # Q3. Find the largest salary by department
 -- topic: SQL · GROUP BY, window functions
--- source: Smartsheet Software Engineer question collection (Interview Query)
+-- source: Interview Query question bank (listed in the Smartsheet question collection)
 -- check: ordered
 -- ref: Aggregate functions | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-aggregate-functions
 -- ref: Department with the highest total salary | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-12-department-with-the-highest-total-salary
 -- ref: Employees with same salary in same department | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-11-employees-with-same-salary-in-same-department
 --
 -- ## Question
+-- "Given a table called employees, get the largest salary of any employee by department."
+-- (Interview Query's table has a `department` text column; here the name comes from `departments`.)
 -- Return each department's name and its largest salary (`department_name`,
 -- `largest_salary`), ordered by department name. Departments with no employees
 -- should appear with NULL. Follow-up: also return who earns it (ties included).

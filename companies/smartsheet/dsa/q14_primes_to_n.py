@@ -1,10 +1,11 @@
 """
 Q14. Prime to N  —  Mathematics  (Sieve of Eratosthenes; LeetCode 204 counts them)
-Reported: Smartsheet interview-question collections.
+Reported: Smartsheet Software Engineer guide on Interview Query (interviewquery.com/interview-guides/smartsheet-software-engineer): "Given an integer N, write a function that returns a list of all of the prime
+numbers up to N."
 
 Question
     Return all prime numbers <= n.
-    n=20 -> [2,3,5,7,11,13,17,19]
+    N=3 -> [2,3];  N=20 -> [2,3,5,7,11,13,17,19]
 
 Approach
     Sieve: assume all numbers >= 2 are prime; for every p with p*p <= n that is still

@@ -1,7 +1,8 @@
 """
 Q12. Find the First Non-Repeating Character in a String  —  HashMap, String
      (LeetCode 387)
-Reported: Smartsheet interview-question collections.
+Reported: Glassdoor Smartsheet reviews: "Find the first non-repeating character in a string of small
+letters." Also in the Interview Query question bank.
 
 Question
     Return the index of the first character that appears exactly once, or -1.

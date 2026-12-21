@@ -1,6 +1,6 @@
 -- # Q13. Find empty neighborhoods
 -- topic: SQL · anti-join, filtering
--- source: Smartsheet Software Engineer question collection (Interview Query)
+-- source: Interview Query question bank (listed in the Smartsheet question collection)
 -- check: unordered
 -- ref: Customers who never order (LeetCode 183) | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_3.html#-4-customers-who-never-order-httpslnkdindpzpakff
 -- ref: Products never purchased | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_4.html#-9-find-products-that-were-never-purchased-by-any-customer
@@ -8,7 +8,7 @@
 --
 -- ## Question
 -- Tables `neighborhoods(id, name, city_id)` and `users(id, name, neighborhood_id)`.
--- Return the names of neighborhoods that have **no** users.
+-- "Write a query that returns all neighborhoods that have 0 users." Return `name`.
 --
 -- ## Approach
 -- Anti-join: `LEFT JOIN ... WHERE u.id IS NULL`, or `NOT EXISTS`.

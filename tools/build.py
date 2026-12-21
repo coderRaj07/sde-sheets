@@ -175,7 +175,8 @@ def is_example(s: str, line: str) -> bool:
         or (s[0] in "(\"'" and "->" in s)
         or re.match(r"^[\w.]+\s*=(?!=)", s)
         or re.match(r"^\w+\(", s)
-        or (re.match(r"^(GET|POST|PUT|PATCH|DELETE|WebSocket|REST|client|server)\b", s) and ("/" in s or "->" in s))
+        or re.match(r"^(GET|POST|PUT|PATCH|DELETE)\s+/", s)
+        or re.match(r"^(WebSocket\s+wss?://|(client|server)\s+->)", s)
         or ("->" in s and re.search(r"[\[{\"]", s)))
 
 
@@ -357,18 +358,22 @@ def company_page(c: dict, standalone_css: str = "", standalone_js: str = "") -> 
     prep_main, _, checklist = prep.partition("### Checklist")
     add("rounds", "Overview", "Rounds and how to prepare", [],
         md("## Interview rounds reported\n" + section_starting(readme, "Interview rounds"), 3)
+        + md("## What could not be verified\n" + section_starting(readme, "What could not be verified"), 3)
         + md("## What to focus on\n" + prep_main, 3))
 
     if "dsa" in secs:
         items = secs["dsa"]["items"]
         add("dsa", "Coding", "Coding / DSA questions", items, "\n".join(map(render_code_item, items)),
-            "<p>Each question has the problem, the approach, its complexity, a Python solution and the tests that "
-            "check it. Every file in <code>dsa/</code> runs on its own and prints <code>ok</code>.</p>")
+            "<p>Each question starts with where it was reported, then the problem, the approach, its complexity, "
+            "a Python solution and the tests that check it. Every file in <code>dsa/</code> runs on its own and "
+            "prints <code>ok</code>.</p>")
     if "sql" in secs:
         items = secs["sql"]["items"]
         schema = c.get("schema", "")
         intro = ("<p>Every query is PostgreSQL and was run against the seed data below. Each question links to the "
-                 'matching section of <a href="https://coderraj07.github.io/sql_for_interviews/">SQL for Interviews</a>.</p>')
+                 'matching section of <a href="https://coderraj07.github.io/sql_for_interviews/">SQL for Interviews</a>. '
+                 "Q1–Q16 are the questions listed for Smartsheet; Q17–Q22 are DataLemur's Smartsheet-themed practice "
+                 "set (company-flavoured, not candidate reports).</p>")
         if schema:
             intro += (f'<div id="sql-schema">' + code_card(
                 schema, "sql", "Schema", "Tables and seed data shared by every SQL question (<code>sql/schema.sql</code>).")
@@ -389,9 +394,9 @@ def company_page(c: dict, standalone_css: str = "", standalone_js: str = "") -> 
     if "cs" in secs:
         items = secs["cs"]["items"]
         add("cs", "Fundamentals", "CS fundamentals", items, "\n".join(map(render_md_item, items)),
-            "<p>The technical round included three or four fundamentals questions whose wording wasn't published. "
-            "These cover the reported areas: operating systems, concurrency, networking, databases, distributed "
-            "systems, Docker and backend design.</p>")
+            "<p>C25 and C26 were reported word for word. The SDE-2 technical round also had three or four "
+            "fundamentals questions and a Docker question whose wording was never published; C1–C24 cover those "
+            "areas. C27–C29 are DataLemur's conceptual SQL questions.</p>")
     behav = secs.get("behavioural", {"items": []})["items"]
     b_items = [i for i in behav if i["num"].startswith("B")]
     a_items = [i for i in behav if i["num"].startswith("A")]

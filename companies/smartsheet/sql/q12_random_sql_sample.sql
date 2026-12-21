@@ -1,11 +1,12 @@
 -- # Q12. Random SQL sample
 -- topic: SQL · random sampling, performance
--- source: Smartsheet Software Engineer question collection (Interview Query)
+-- source: Interview Query question bank (listed in the Smartsheet question collection)
 -- check: none
 -- ref: Indexing and performance | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_1.html#-indexing-and-performance
 -- ref: Efficient pagination in PostgreSQL | https://coderraj07.github.io/sql_for_interviews/TOP_SQL_QUERIES_2.html#11-how-can-you-efficiently-paginate-query-results-in-postgresql
 --
 -- ## Question
+-- (Interview Query's page could not be read; this is the standard form of the question.)
 -- Given a table with 100 million rows (`events` here), select one random row
 -- **efficiently**. Follow-up: a ~1% sample.
 --
